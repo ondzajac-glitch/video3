@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video fullscreen autoplay</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      height: 100%;
+      overflow: hidden;
+    }
+    video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <video id="vid" autoplay playsinline controls>
+    <source src="copy_BDA0BB1B-D25A-40B5-A86B-8E74231A2B57.mp4" type="video/mp4">
+  </video>
+  <script>
+    const v = document.getElementById("vid");
+    v.addEventListener('canplay', () => {
+      v.play().catch(()=>{});
+      v.requestFullscreen().catch(()=>{});
+    });
+  </script>
+</body>
+</html>
